@@ -1,0 +1,163 @@
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.input-wrapper-full-width {
+  width: 100%;
+}
+
+.input-label {
+  font-size: 0.75rem; /* Reduced from 0.875rem */
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 2px; /* Reduced from xs */
+}
+
+.input-required {
+  color: var(--accent-error);
+  margin-left: 2px;
+}
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Custom spinner controls for number inputs */
+.input-spinner-controls {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  z-index: 2;
+}
+
+.input-spinner-btn {
+  width: 18px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: 0;
+  line-height: 1;
+}
+
+.input-spinner-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+}
+
+.input-spinner-btn:active {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  transform: scale(0.95);
+}
+
+.input-spinner-btn svg {
+  width: 10px;
+  height: 10px;
+  stroke-width: 2.5;
+}
+
+.input-spinner-up {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.input-spinner-down {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.input-icon {
+  position: absolute;
+  left: var(--spacing-md);
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.input {
+  width: 100%;
+  padding: 0.45rem 0.75rem; /* Restore a comfortable height */
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-normal);
+  outline: none;
+}
+
+/* Hide default browser spinners and make room for custom ones */
+.input[type="number"] {
+  padding-right: 2rem; /* Make room for custom spinner buttons */
+  -moz-appearance: textfield; /* Firefox */
+}
+
+.input[type="number"]::-webkit-inner-spin-button,
+.input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--bg-primary);
+}
+
+.input-error {
+  border-color: var(--accent-error);
+}
+
+.input-error:focus {
+  border-color: var(--accent-error);
+  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.1);
+}
+
+.input-full-width {
+  width: 100%;
+}
+
+/* Input with icon */
+.input-container:has(.input-icon) .input {
+  padding-left: 2.5rem;
+}
+
+.input-helper {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  margin-top: var(--spacing-xs);
+}
+
+.input-helper-error {
+  color: var(--accent-error);
+}
+

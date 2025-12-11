@@ -1,0 +1,356 @@
+.tooltip {
+  position: relative;
+}
+
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  transform: translateY(-6px);
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+}
+/* Global Styles - Applied to entire application */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* CSS Variables for easy theming */
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #141414;
+  --bg-tertiary: #1a1a1a;
+  --bg-hover: #1f1f1f;
+  
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-tertiary: #808080;
+  --text-muted: #4d4d4d;
+  
+  --accent-primary: #007aff;
+  --accent-secondary: #5856d6;
+  --accent-success: #34c759;
+  --accent-warning: #ff9500;
+  --accent-error: #ff3b30;
+  
+  --profit: #34c759;
+  --loss: #ff3b30;
+  --neutral: #8e8e93;
+  
+  --border-primary: #2c2c2e;
+  --border-secondary: #3a3a3c;
+  
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+  
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 400ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* Animation durations */
+  --animation-fast: 0.15s;
+  --animation-normal: 0.25s;
+  --animation-slow: 0.35s;
+}
+
+html {
+  font-size: 13px; /* Further reduced for screenshot size */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-primary) !important;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--text-primary);
+  line-height: 1.5;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(88, 86, 214, 0.12), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(0, 122, 255, 0.12), transparent 35%),
+    var(--bg-primary);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Scrollbar Styling - Minimal and modern */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-secondary);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Typography utilities */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.875rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Links */
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--accent-secondary);
+}
+
+/* Utility classes */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+#root,
+#app {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-primary) !important;
+  display: flex;
+  flex-direction: column;
+}
+
+:root[data-theme='light'] {
+  --bg-primary: #f4f5f7;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f0f1f5;
+  --bg-hover: #e6e9ef;
+  --text-primary: #0a0a0a;
+  --text-secondary: #3a3a3c;
+  --text-tertiary: #5c5c60;
+  --border-primary: rgba(0, 0, 0, 0.08);
+  --border-secondary: rgba(0, 0, 0, 0.18);
+  --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme='light'] body {
+  background: radial-gradient(circle at 20% 20%, rgba(0, 122, 255, 0.08), transparent 35%),
+    radial-gradient(circle at 80% 0%, rgba(88, 86, 214, 0.08), transparent 40%),
+    var(--bg-primary);
+}
+@media (max-width: 900px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    padding-bottom: var(--spacing-lg);
+  }
+}
+
+.text-success {
+  color: var(--accent-success);
+}
+
+.text-error {
+  color: var(--accent-error);
+}
+
+.text-warning {
+  color: var(--accent-warning);
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+  
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+}
+
+/* 4K Display Support (2560px and above) */
+@media (min-width: 2560px) {
+  :root {
+    /* Enhanced spacing for 4K displays */
+    --spacing-xs: 0.375rem;   /* 6px */
+    --spacing-sm: 0.75rem;    /* 12px */
+    --spacing-md: 1.5rem;     /* 24px */
+    --spacing-lg: 2.25rem;    /* 36px */
+    --spacing-xl: 3rem;       /* 48px */
+    --spacing-2xl: 4.5rem;    /* 72px */
+    --spacing-3xl: 6rem;      /* 96px */
+    
+    /* Enhanced border radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1.125rem;
+    --radius-xl: 1.5rem;
+  }
+
+  html {
+    font-size: 16px; /* Base font size for 4K */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* Enhanced typography for 4K */
+  h1 { font-size: 3rem; }      /* 48px */
+  h2 { font-size: 2.5rem; }    /* 40px */
+  h3 { font-size: 2rem; }      /* 32px */
+  h4 { font-size: 1.75rem; }   /* 28px */
+  h5 { font-size: 1.5rem; }    /* 24px */
+  h6 { font-size: 1.25rem; }   /* 20px */
+
+  /* Enhanced container for 4K */
+  .container {
+    max-width: 2400px;
+    padding: 0 var(--spacing-xl);
+  }
+
+  /* Enhanced scrollbar for 4K */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 6px;
+  }
+}
+
+/* Ultra 4K Display Support (3840px and above) */
+@media (min-width: 3840px) {
+  :root {
+    /* Ultra spacing for true 4K displays */
+    --spacing-xs: 0.5rem;      /* 8px */
+    --spacing-sm: 1rem;        /* 16px */
+    --spacing-md: 2rem;        /* 32px */
+    --spacing-lg: 3rem;        /* 48px */
+    --spacing-xl: 4rem;        /* 64px */
+    --spacing-2xl: 6rem;       /* 96px */
+    --spacing-3xl: 8rem;       /* 128px */
+    
+    /* Ultra border radius */
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.5rem;
+    --radius-xl: 2rem;
+  }
+
+  html {
+    font-size: 18px; /* Larger base font for ultra 4K */
+  }
+
+  /* Ultra typography for true 4K */
+  h1 { font-size: 3.5rem; }    /* 56px */
+  h2 { font-size: 3rem; }      /* 48px */
+  h3 { font-size: 2.5rem; }    /* 40px */
+  h4 { font-size: 2rem; }      /* 32px */
+  h5 { font-size: 1.75rem; }   /* 28px */
+  h6 { font-size: 1.5rem; }    /* 24px */
+
+  /* Ultra container for true 4K */
+  .container {
+    max-width: 3600px;
+    padding: 0 var(--spacing-2xl);
+  }
+
+  /* Ultra scrollbar for true 4K */
+  ::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+  }
+}
